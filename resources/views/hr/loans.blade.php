@@ -16,10 +16,10 @@
                        name="search" 
                        value="{{ request('search') }}"
                        placeholder="Rechercher par nom ou email..."
-                       class="w-full px-2 py-3 bg-gray-50 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                       class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
             </div>
             <div class="min-w-[150px]">
-                <select name="status" class="w-full px-2 py-3 bg-gray-50 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                <select name="status" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
                     <option value="">Tous les statuts</option>
                     <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>En attente</option>
                     <option value="approved" {{ request('status') == 'approved' ? 'selected' : '' }}>Approuvé</option>

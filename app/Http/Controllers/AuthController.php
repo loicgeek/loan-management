@@ -23,9 +23,13 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended(
-                Auth::user()->isHR() ? route('hr.dashboard') : route('dashboard')
-            );
+            if(Auth::user()->isHR() || Auth::user()->isAdmin()) {
+                return redirect()->intended(route('admin.dashboard'));
+            } elseif(Auth::user()->isCashier()) {
+                return redirect()->intended(route('cashier.dashboard'));
+            } else {
+                return redirect()->intended(route('dashboard'));
+            }
         }
 
         throw ValidationException::withMessages([

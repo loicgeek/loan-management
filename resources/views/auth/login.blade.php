@@ -17,7 +17,7 @@
             </p>
         </div>
 
-        <form class="mt-8 space-y-6" method="POST" action="{{ route('login') }}">
+        <form class="mt-8 space-y-6" method="POST" action="{{ route('login.post') }}">
             @csrf
             
             <div class="rounded-md shadow-sm space-y-4">
@@ -47,6 +47,12 @@
                     <label for="remember" class="ml-2 block text-sm text-gray-900">
                         Se souvenir de moi
                     </label>
+                </div>
+
+                <div class="text-sm">
+                    <a href="{{ route('password.request') }}" class="font-medium text-blue-600 hover:text-blue-500">
+                        Mot de passe oublié?
+                    </a>
                 </div>
             </div>
 

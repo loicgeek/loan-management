@@ -44,6 +44,11 @@ class User extends Authenticatable
         return $this->hasMany(Loan::class);
     }
 
+    public function overdrafts()
+    {
+        return $this->hasMany(Overdraft::class);
+    }
+
     public function processedLoans()
     {
         return $this->hasMany(Loan::class, 'processed_by');
@@ -53,6 +58,16 @@ class User extends Authenticatable
     public function isHR(): bool
     {
         return $this->role === 'hr' || $this->role === 'admin';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isCashier(): bool
+    {
+        return in_array($this->role, ['cashier', 'admin']);
     }
 
     public function getAnciennetyInMonths(): int

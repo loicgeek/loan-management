@@ -33,7 +33,7 @@
                        max="{{ $eligibility['max_amount'] }}"
                        value="{{ old('amount') }}"
                        required
-                       class="mt-1 px-2 py-3 bg-gray-50 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm @error('amount') border-red-300 @enderror">
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm @error('amount') border-red-300 @enderror">
                 <p class="mt-1 text-sm text-gray-500">
                     Montant maximum autorisé : {{ number_format($eligibility['max_amount'], 0, ',', ' ') }} FCFA
                 </p>
@@ -50,7 +50,7 @@
                 <select name="duration_months" 
                         id="duration_months" 
                         required
-                        class="mt-1 px-2 py-3 bg-gray-50 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
                     <option value="">Sélectionnez une durée</option>
                     @for($i = 3; $i <= 24; $i += 3)
                         <option value="{{ $i }}" {{ old('duration_months') == $i ? 'selected' : '' }}>

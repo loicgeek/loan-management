@@ -22,6 +22,10 @@ class Loan extends Model
         'disbursement_date',
         'monthly_payment',
         'remaining_balance',
+        'withdrawal_code',
+        'withdrawn_at',
+        'withdrawn_by',
+        'is_express',
     ];
 
     protected $casts = [
@@ -30,6 +34,8 @@ class Loan extends Model
         'remaining_balance' => 'decimal:2',
         'processed_at' => 'datetime',
         'disbursement_date' => 'date',
+        'withdrawn_at' => 'datetime',
+        'is_express' => 'boolean',
     ];
 
     // Relations
@@ -41,6 +47,11 @@ class Loan extends Model
     public function processedBy()
     {
         return $this->belongsTo(User::class, 'processed_by');
+    }
+
+    public function withdrawnBy()
+    {
+        return $this->belongsTo(User::class, 'withdrawn_by');
     }
 
     public function repayments()
@@ -107,6 +118,7 @@ class Loan extends Model
             'rejected' => 'bg-red-100 text-red-800',
             'info_requested' => 'bg-orange-100 text-orange-800',
             'disbursed' => 'bg-green-100 text-green-800',
+            'withdrawn' => 'bg-purple-100 text-purple-800',
             'completed' => 'bg-gray-100 text-gray-800',
             default => 'bg-gray-100 text-gray-800',
         };
@@ -120,8 +132,34 @@ class Loan extends Model
             'rejected' => 'Rejeté',
             'info_requested' => 'Info demandée',
             'disbursed' => 'Décaissé',
+            'withdrawn' => 'Retiré',
             'completed' => 'Terminé',
             default => $this->status,
         };
+    }
+
+    // Générer un code de retrait unique
+    public function generateWithdrawalCode(): string
+    {
+        do {
+            $code = strtoupper(substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 6));
+        } while (Loan::where('withdrawal_code', $code)->exists());
+
+        $this->withdrawal_code = $code;
+        $this->save();
+
+        return $code;
+    }
+
+    // Vérifier si le prêt a été retiré
+    public function isWithdrawn(): bool
+    {
+        return $this->withdrawn_at !== null;
+    }
+
+    // Vérifier si c'est un découvert
+    public function isOverdraft(): bool
+    {
+        return $this->is_overdraft === true;
     }
 }

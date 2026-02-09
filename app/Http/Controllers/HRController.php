@@ -69,16 +69,16 @@ class HRController extends Controller
             'disbursement_date' => now(),
         ]);
 
+        // Générer le code de retrait
+        $withdrawalCode = $loan->generateWithdrawalCode();
+
         $loan->generateRepaymentSchedule();
 
-        // Update status to disbursed
-        $loan->update(['status' => 'disbursed']);
-
-        // Send notification
+        // Send notification avec le code
         $loan->user->notify(new LoanStatusNotification($loan));
 
         return redirect()->route('hr.dashboard')
-            ->with('success', 'Prêt approuvé et décaissé avec succès.');
+            ->with('success', 'Prêt approuvé. Code de retrait: ' . $withdrawalCode);
     }
 
     public function reject(Request $request, Loan $loan)

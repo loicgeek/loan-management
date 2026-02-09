@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->foreignId('department_id')->constrained()->onDelete('cascade');
-            $table->enum('role', ['employee', 'hr', 'finance', 'admin'])->default('employee');
+            $table->enum('role', ['employee', 'hr', 'finance', 'admin','cashier'])->default('employee');
             $table->date('hire_date');
             $table->decimal('monthly_salary', 10, 2);
             $table->boolean('is_active')->default(true);

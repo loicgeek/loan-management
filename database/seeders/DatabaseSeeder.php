@@ -38,6 +38,27 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
+        $admin = User::create([
+            'name' => 'Admin',
+            'email' => 'admin@ntechservices.com',
+            'password' => Hash::make('password'),
+            'department_id' => $departmentModels[0]->id,
+            'role' => 'admin',
+            'hire_date' => now()->subYears(5),
+            'monthly_salary' => 500000,
+            'is_active' => true,
+        ]);
+        $cashier = User::create([
+            'name' => 'Cashier',
+            'email' => 'cashier@ntechservices.com',
+            'password' => Hash::make('password'),
+            'department_id' => $departmentModels[0]->id,
+            'role' => 'cashier',
+            'hire_date' => now()->subYears(5),
+            'monthly_salary' => 500000,
+            'is_active' => true,
+        ]);
+
         // Create Employee Users
         $employees = [
             [
@@ -67,7 +88,9 @@ class DatabaseSeeder extends Seeder
                 'department_id' => $departmentModels[4]->id,
                 'hire_date' => now()->subYears(6),
                 'monthly_salary' => 450000,
-            ],
+            ]
+          
+           
         ];
 
         $employeeModels = [];
@@ -148,5 +171,7 @@ class DatabaseSeeder extends Seeder
         $this->command->info('Database seeded successfully!');
         $this->command->info('HR Login: hr.martial@ntechservices.com / password');
         $this->command->info('Employee Login: loic@ntechservices.com / password');
+        $this->command->info('Cashier Login: cashier@ntechservices.com / password');
+        $this->command->info('Admin Login: admin@ntechservices.com / password');
     }
 }

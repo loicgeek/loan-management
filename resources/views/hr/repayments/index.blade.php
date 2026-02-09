@@ -85,7 +85,7 @@
     <div class="bg-white shadow rounded-lg p-4">
         <form method="GET" action="{{ route('hr.repayments.index') }}" class="flex flex-wrap gap-4">
             <div class="flex-1 min-w-[200px]">
-                <select name="status" class="w-full px-2 py-3 bg-gray-50 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                <select name="status" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
                     <option value="">Tous les statuts</option>
                     <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>En attente</option>
                     <option value="paid" {{ request('status') == 'paid' ? 'selected' : '' }}>Payé</option>
@@ -93,7 +93,7 @@
                 </select>
             </div>
             <div class="min-w-[150px]">
-                <select name="month" class="w-full px-2 py-3 bg-gray-50 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                <select name="month" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
                     <option value="">Tous les mois</option>
                     @for($i = 1; $i <= 12; $i++)
                         <option value="{{ $i }}" {{ request('month', now()->month) == $i ? 'selected' : '' }}>
@@ -251,7 +251,7 @@
                                    name="paid_amount" 
                                    id="paid_amount"
                                    step="0.01"
-                                   class="mt-1 px-2 py-3 bg-gray-50 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
                                    placeholder="Laisser vide pour paiement complet">
                             <p class="mt-1 text-sm text-gray-500">Laisser vide pour enregistrer le paiement complet</p>
                         </div>
@@ -263,7 +263,7 @@
                             <textarea name="payment_note" 
                                       id="payment_note" 
                                       rows="2"
-                                      class="mt-1 px-2 py-3 bg-gray-50 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+                                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
                                       placeholder="Remarques sur ce paiement..."></textarea>
                         </div>
                     </div>
