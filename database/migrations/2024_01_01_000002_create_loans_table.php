@@ -20,7 +20,8 @@ return new class extends Migration
                 'rejected',
                 'info_requested',
                 'disbursed',
-                'completed'
+                'completed',
+                'withdrawn',
             ])->default('pending');
             $table->text('rejection_reason')->nullable();
             $table->text('additional_info')->nullable();
@@ -29,6 +30,15 @@ return new class extends Migration
             $table->date('disbursement_date')->nullable();
             $table->decimal('monthly_payment', 10, 2)->nullable();
             $table->decimal('remaining_balance', 10, 2)->nullable();
+
+              $table->string("withdrawal_code")->nullable();
+            $table->timestamp("withdrawn_at")->nullable();
+            $table->foreignId("withdrawn_by")->nullable()->constrained('users');
+
+
+            $table->timestamp("repayment_date")->nullable();
+            $table->timestamp("repaid_at")->nullable();
+            $table->decimal("repaid_amount",10,2)->nullable();
             $table->timestamps();
         });
 

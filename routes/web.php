@@ -48,7 +48,7 @@ Route::middleware('auth')->group(function () {
 
         // HR loan management
         Route::prefix('hr')->name('hr.')->group(function () {
-            Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+            Route::get('/dashboard', [HRController::class, 'dashboard'])->name('dashboard');
             Route::get('/loans', [HRController::class, 'allLoans'])->name('loans');
             Route::get('/loans/{loan}', [HRController::class, 'show'])->name('loans.show');
             Route::post('/loans/{loan}/approve', [HRController::class, 'approve'])->name('loans.approve');
@@ -71,7 +71,10 @@ Route::middleware('auth')->group(function () {
     // Cashier routes
     Route::middleware(['cashier_or_admin'])->prefix('cashier')->name('cashier.')->group(function () {
         Route::get('/dashboard', [CashierController::class, 'dashboard'])->name('dashboard');
+        Route::post('/search', [CashierController::class, 'search'])->name('search');
         Route::get('/withdrawals', [CashierController::class, 'withdrawals'])->name('withdrawals');
+        Route::get('/withdrawals/form', [CashierController::class, 'processWithdrawal'])->name('withdrawal.form');
+        Route::get('/withdrawals/history', [CashierController::class, 'history'])->name('history');
         Route::post('/process-withdrawal', [CashierController::class, 'processWithdrawal'])->name('process-withdrawal');
         Route::get('/loans/{loan}', [CashierController::class, 'show'])->name('show');
     });

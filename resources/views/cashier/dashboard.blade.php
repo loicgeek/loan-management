@@ -52,11 +52,11 @@
             @csrf
             <div class="flex-1">
                 <input type="text" 
-                       name="code" 
+                       name="withdrawal_code" 
                        placeholder="Entrer le code (6 caractères)" 
                        maxlength="6"
                        required
-                       class="w-full uppercase text-2xl tracking-widest text-center rounded-lg border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500"
+                       class="w-full p-2 bg-gray-100 uppercase text-2xl tracking-widest text-center rounded-lg border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500"
                        autofocus>
             </div>
             <button type="submit" class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 text-lg font-semibold">

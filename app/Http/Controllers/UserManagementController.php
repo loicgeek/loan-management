@@ -47,7 +47,7 @@ class UserManagementController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users,email'],
-            'password' => ['required', Password::min(8)],
+            'password' => ['required'],
             'department_id' => ['required', 'exists:departments,id'],
             'role' => ['required', 'in:employee,hr,finance,admin,cashier'],
             'hire_date' => ['required', 'date'],

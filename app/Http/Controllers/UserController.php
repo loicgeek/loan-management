@@ -47,7 +47,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string'],
             'department_id' => ['required', 'exists:departments,id'],
             'role' => ['required', Rule::in(['employee', 'hr', 'admin', 'cashier'])],
             'hire_date' => ['required', 'date', 'before_or_equal:today'],

@@ -8,6 +8,36 @@ use Illuminate\Http\Request;
 
 class CashierController extends Controller
 {
+
+    public function search(Request $request){
+      
+        $loan = Loan::where('withdrawal_code', $request->withdrawal_code)
+            ->where('status', 'approved')
+            ->first();
+
+        if ($loan) {
+
+            
+            return redirect()->route('cashier.withdrawal.form',['withdrawal_code'=>$loan->withdrawal_code])
+                ->with('success', "Prêt de {$loan->amount} FCFA retiré avec succès pour {$loan->user->name}.");
+        }
+
+        // Chercher dans les découverts
+        $overdraft = Overdraft::where('withdrawal_code', $request->withdrawal_code)
+            ->where('status', 'approved')
+            ->first();
+
+        if ($overdraft) {
+            $overdraft->markAsWithdrawn(auth()->user());
+
+            return redirect()->route('cashier.withdrawal.form')
+                ->with('success', "Découvert de {$overdraft->amount} FCFA retiré avec succès pour {$overdraft->user->name}.");
+        }
+
+        return back()
+            ->withInput()
+            ->with('error', 'Code de retrait invalide ou déjà utilisé.');
+    }
     public function dashboard()
     {
         $stats = [
@@ -25,13 +55,22 @@ class CashierController extends Controller
             ->limit(10)
             ->get();
 
+        $recentWithdrawals = Loan::whereNotNull('withdrawn_at')
+            ->orderBy('withdrawn_at', 'desc')
+            ->limit(0)
+            ->get();
+
+
+
+            
+
         $pendingOverdrafts = Overdraft::where('status', 'approved')
             ->with('user.department')
             ->orderBy('processed_at', 'desc')
             ->limit(10)
             ->get();
 
-        return view('cashier.dashboard', compact('stats', 'pendingLoans', 'pendingOverdrafts'));
+        return view('cashier.dashboard', compact('stats', 'pendingLoans', 'pendingOverdrafts','recentWithdrawals'));
     }
 
     public function withdrawalForm()
