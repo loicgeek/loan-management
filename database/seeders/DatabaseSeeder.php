@@ -173,5 +173,7 @@ class DatabaseSeeder extends Seeder
         $this->command->info('Employee Login: loic@ntechservices.com / password');
         $this->command->info('Cashier Login: cashier@ntechservices.com / password');
         $this->command->info('Admin Login: admin@ntechservices.com / password');
+
+        
     }
 }

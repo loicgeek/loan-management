@@ -33,8 +33,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('loans', LoanController::class)->only(['create', 'store', 'show']);
 
     // Overdraft routes (for employees)
-    Route::get('/overdrafts/request', [OverdraftController::class, 'request'])->name('overdrafts.request');
-    Route::post('/overdrafts', [OverdraftController::class, 'store'])->name('overdrafts.store');
+    Route::get('/overdrafts/request', [OverdraftController::class, 'create'])->name('overdrafts.create');
+    Route::post('/overdrafts', [OverdraftController::class, 'store'])->name('overdraft.store');
 
     // Admin/HR routes
     Route::middleware(['admin_or_hr'])->group(function () {
@@ -73,7 +73,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [CashierController::class, 'dashboard'])->name('dashboard');
         Route::post('/search', [CashierController::class, 'search'])->name('search');
         Route::get('/withdrawals', [CashierController::class, 'withdrawals'])->name('withdrawals');
-        Route::get('/withdrawals/form', [CashierController::class, 'processWithdrawal'])->name('withdrawal.form');
+        Route::get('/withdrawals/form', [CashierController::class, 'dashboard'])->name('withdrawal.form');
         Route::get('/withdrawals/history', [CashierController::class, 'history'])->name('history');
         Route::post('/process-withdrawal', [CashierController::class, 'processWithdrawal'])->name('process-withdrawal');
         Route::get('/loans/{loan}', [CashierController::class, 'show'])->name('show');

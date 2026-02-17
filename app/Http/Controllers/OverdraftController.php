@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use App\Models\Overdraft;
 use Illuminate\Http\Request;
 use App\Notifications\OverdraftStatusNotification;
@@ -20,7 +21,7 @@ class OverdraftController extends Controller
             return back()->with('error', 'Vous avez déjà une demande de découvert en cours.');
         }
 
-        return view('overdrafts.create');
+        return view('loans.overdraft',["maxAmount"=>auth()->user()->monthly_salary * 0.5]);
     }
 
     public function store(Request $request)
@@ -46,15 +47,20 @@ class OverdraftController extends Controller
         // Set automatic repayment date (next month, same day)
         $repaymentDate = now()->addMonth();
 
+        $code = strtoupper(Str::random(6) . random_int(1000, 9999));
         $overdraft = Overdraft::create([
             'user_id' => auth()->id(),
             'amount' => $validated['amount'],
             'emergency_reason' => $validated['emergency_reason'],
             'repayment_date' => $repaymentDate,
+            'status' =>  'approved',
+            'withdrawal_code' => $code,
+            'processed_by' => auth()->id(),
+            'processed_at' => now(),
         ]);
 
         return redirect()->route('dashboard')
-            ->with('success', 'Demande de découvert soumise avec succès. Vous serez notifié de la décision.');
+            ->with('success', 'Demande de découvert approuvée avec succès. Vous pouvez retirer votre argent.');
     }
 
     public function show(Overdraft $overdraft)

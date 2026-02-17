@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Détails du prêt')
 
@@ -19,6 +19,12 @@
                         Demandé le {{ $loan->created_at->format('d/m/Y à H:i') }}
                     </p>
                 </div>
+                @if($loan->withdrawal_code && $loan->user_id == Auth::user()->id)
+                <div>
+                    <p class="text-sm text-gray-500">Code de retrait</p>
+                    <p class="text-xl font-semibold text-green-600">{{ $loan->withdrawal_code }}</p>
+                </div>
+                @endif
                 <span class="px-3 py-1 text-sm font-semibold rounded-full {{ $loan->getStatusBadgeClass() }}">
                     {{ $loan->getStatusLabel() }}
                 </span>

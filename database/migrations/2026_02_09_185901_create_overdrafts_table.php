@@ -18,10 +18,10 @@ return new class extends Migration
             $table->float("amount");
             $table->string("emergency_reason");
             $table->string("status");
-            $table->string("withdrawal_code");
+            $table->string("withdrawal_code")->nullable();
             $table->timestamp("withdrawn_at")->nullable();
             $table->bigInteger("withdrawn_by")->nullable();
-            $table->bigInteger("processed_by");
+            $table->bigInteger("processed_by")->nullable();
             $table->timestamp("processed_at")->nullable();
             $table->string("rejection_reason")->nullable();
             $table->timestamp("repayment_date")->nullable();

@@ -53,8 +53,7 @@
             <div class="flex-1">
                 <input type="text" 
                        name="withdrawal_code" 
-                       placeholder="Entrer le code (6 caractères)" 
-                       maxlength="6"
+                       placeholder="Entrer le code" 
                        required
                        class="w-full p-2 bg-gray-100 uppercase text-2xl tracking-widest text-center rounded-lg border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500"
                        autofocus>

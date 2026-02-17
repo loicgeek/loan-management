@@ -4,7 +4,8 @@
 @section('page-title', 'Découvert d\'urgence')
 
 @section('content')
-<div class="max-w-3xl">
+<div class="flex justify-center align-center">
+    <div class="max-w-3xl">
     <div class="mb-6">
         <a href="{{ route('dashboard') }}" class="text-blue-600 hover:text-blue-800">
             <i class="fas fa-arrow-left mr-1"></i> Retour au tableau de bord
@@ -40,7 +41,7 @@
                        max="{{ $maxAmount }}"
                        value="{{ old('amount') }}"
                        required
-                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm @error('amount') border-red-300 @enderror">
+                       class="mt-1 block px-3 py-2 bg-gray-50 w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm @error('amount') border-red-300 @enderror">
                 <p class="mt-1 text-sm text-gray-500">
                     Minimum : 50,000 FCFA | Maximum : {{ number_format($maxAmount, 0, ',', ' ') }} FCFA (votre salaire)
                 </p>
@@ -64,21 +65,21 @@
 
             <!-- Urgency Reason -->
             <div>
-                <label for="urgency_reason" class="block text-sm font-medium text-gray-700">
+                <label for="emergency_reason" class="block text-sm font-medium text-gray-700">
                     Raison de l'urgence <span class="text-red-500">*</span>
                 </label>
-                <textarea name="urgency_reason" 
-                          id="urgency_reason" 
+                <textarea name="emergency_reason" 
+                          id="emergency_reason" 
                           rows="4" 
                           required
                           minlength="20"
                           maxlength="500"
-                          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm @error('urgency_reason') border-red-300 @enderror"
-                          placeholder="Expliquez en détail la nature de l'urgence...">{{ old('urgency_reason') }}</textarea>
+                          class="mt-1 block px-3 py-2 bg-gray-50 w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm @error('emergency_reason') border-red-300 @enderror"
+                          placeholder="Expliquez en détail la nature de l'urgence...">{{ old('emergency_reason') }}</textarea>
                 <p class="mt-1 text-sm text-gray-500">
                     Minimum 20 caractères. Soyez précis sur la nature de l'urgence.
                 </p>
-                @error('urgency_reason')
+                @error('emergency_reason')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
@@ -111,7 +112,7 @@
             </div>
 
             <div class="flex justify-end space-x-3 pt-4 border-t">
-                <a href="{{ route('dashboard') }}" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                <a href="{{ route('dashboard') }}" class="px-4 py-2 border border-gray-500 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
                     Annuler
                 </a>
                 <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700">
@@ -121,6 +122,8 @@
             </div>
         </form>
     </div>
+</div>
+
 </div>
 
 @push('scripts')

@@ -51,8 +51,9 @@
             </div>
 
             <!-- Action Buttons -->
-            <form method="POST" action="{{ route('cashier.withdraw', $loan) }}" class="space-y-4">
+            <form method="POST" action="{{ route('cashier.process-withdrawal') }}" class="space-y-4">
                 @csrf
+                <input type="hidden" name="withdrawal_code" value="{{ $loan->withdrawal_code }}">
                 <button type="submit" 
                         class="w-full py-4 bg-green-600 text-white rounded-lg hover:bg-green-700 text-lg font-semibold"
                         onclick="return confirm('Confirmez-vous avoir remis {{ number_format($loan->amount, 0, ', ', ' ') }} FCFA à {{ $loan->user->name }} ?')">

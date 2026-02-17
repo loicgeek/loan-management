@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Tableau de bord')
 
@@ -56,7 +56,7 @@
             <h3 class="text-lg leading-6 font-medium text-gray-900">Prêt en cours</h3>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                 <div>
                     <p class="text-sm text-gray-500">Montant initial</p>
                     <p class="text-xl font-semibold text-gray-900">{{ number_format($currentLoan->amount, 0, ',', ' ') }} FCFA</p>
@@ -69,6 +69,12 @@
                     <p class="text-sm text-gray-500">Mensualité</p>
                     <p class="text-xl font-semibold text-gray-900">{{ number_format($currentLoan->monthly_payment, 0, ',', ' ') }} FCFA</p>
                 </div>
+                @if($currentLoan->withdrawal_code)
+                <div>
+                    <p class="text-sm text-gray-500">Code de retrait</p>
+                    <p class="text-xl font-semibold text-green-600">{{ $currentLoan->withdrawal_code }}</p>
+                </div>
+                @endif
             </div>
 
             <div class="mb-4">
@@ -89,7 +95,7 @@
     @endif
 
     <!-- Loan History -->
-    @if($loanHistory->isNotEmpty())
+    @if($totalLoans->isNotEmpty())
     <div class="bg-white shadow rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <h3 class="text-lg leading-6 font-medium text-gray-900">Historique des demandes</h3>
@@ -98,32 +104,40 @@
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Montant</th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Durée</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Code de retrait</th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
                     </tr>
                 </thead>
                 <tbody class="bg-white divide-y divide-gray-200">
-                    @foreach($loanHistory as $loan)
+                    @foreach($totalLoans as $loan)
                     <tr>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {{ $loan->created_at->format('d/m/Y') }}
+                            {{ $loan['type'] }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {{ number_format($loan->amount, 0, ',', ' ') }} FCFA
+                            {{ $loan['created_at']->format('d/m/Y') }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {{ number_format($loan['amount'], 0, ',', ' ') }} FCFA
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            {{ $loan->duration_months }} mois
+                            {{ $loan['duration_months'] }} mois
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ $loan['withdrawal_code'] }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $loan->getStatusBadgeClass() }}">
-                                {{ $loan->getStatusLabel() }}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $loan['status_badge_class'] }}">
+                                {{ $loan['status_label'] }}
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm">
-                            <a href="{{ route('loans.show', $loan) }}" class="text-blue-600 hover:text-blue-900">Détails</a>
+                            <a href="{{ route('loans.show', $loan['id']) }}" class="text-blue-600 hover:text-blue-900">Détails</a>
                         </td>
                     </tr>
                     @endforeach

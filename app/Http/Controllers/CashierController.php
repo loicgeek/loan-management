@@ -17,9 +17,7 @@ class CashierController extends Controller
 
         if ($loan) {
 
-            
-            return redirect()->route('cashier.withdrawal.form',['withdrawal_code'=>$loan->withdrawal_code])
-                ->with('success', "Prêt de {$loan->amount} FCFA retiré avec succès pour {$loan->user->name}.");
+            return view('cashier.confirm',['withdrawal_code'=>$loan->withdrawal_code,'loan'=>$loan]);
         }
 
         // Chercher dans les découverts
@@ -28,10 +26,8 @@ class CashierController extends Controller
             ->first();
 
         if ($overdraft) {
-            $overdraft->markAsWithdrawn(auth()->user());
 
-            return redirect()->route('cashier.withdrawal.form')
-                ->with('success', "Découvert de {$overdraft->amount} FCFA retiré avec succès pour {$overdraft->user->name}.");
+            return view('cashier.confirm',['withdrawal_code'=>$overdraft->withdrawal_code,'loan'=>$overdraft]);
         }
 
         return back()
@@ -57,7 +53,7 @@ class CashierController extends Controller
 
         $recentWithdrawals = Loan::whereNotNull('withdrawn_at')
             ->orderBy('withdrawn_at', 'desc')
-            ->limit(0)
+            ->limit(10)
             ->get();
 
 
@@ -80,16 +76,21 @@ class CashierController extends Controller
 
     public function processWithdrawal(Request $request)
     {
+        
         $validated = $request->validate([
-            'withdrawal_code' => ['required', 'string', 'size:6'],
+            'withdrawal_code' => ['required', 'string'],
         ]);
 
-        $code = strtoupper($validated['withdrawal_code']);
+        $code =trim(strtoupper($validated['withdrawal_code']));
+
+
 
         // Chercher dans les prêts
         $loan = Loan::where('withdrawal_code', $code)
             ->where('status', 'approved')
             ->first();
+
+    
 
         if ($loan) {
             $loan->update([
